@@ -53,3 +53,33 @@ export interface Painting {
   /** Marks example content that must be replaced with real artwork details. */
   isPlaceholder?: boolean;
 }
+
+/** Display image of a drawing: as ArtworkImage, plus a small copy for the sketchbook's index. */
+export interface SketchImage extends ArtworkImage {
+  srcThumbnail?: string;
+}
+
+/**
+ * A drawing in the studio sketchbook. Only known details are given: a field that is not known is left out
+ * rather than guessed (an untitled drawing is shown as "Untitled").
+ */
+export interface Sketch {
+  id: string;
+  title?: string;
+  image: SketchImage;
+  medium?: string;
+  /** ISO 8601 date (YYYY-MM-DD). */
+  creationDate?: string;
+  description?: string;
+  /** Width / height of the drawing as scanned; always taken from the display image, never entered by hand. */
+  aspectRatio: number;
+  /**
+   * A gallery painting this drawing is documented to relate to (a study for it, for example). Set only when the
+   * relationship is known; the sketchbook then offers "View related painting".
+   */
+  relatedPaintingId?: string;
+  /** How the drawing relates to that painting, in the artist's words (e.g. "Study for the painting"). */
+  relation?: string;
+  /** Position in the sketchbook, starting at 1. */
+  order: number;
+}

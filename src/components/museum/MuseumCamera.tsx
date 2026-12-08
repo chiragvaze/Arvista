@@ -7,6 +7,9 @@ import { BASE_FOV, CameraRig, applyLens, cameraRoute, type LensShift } from "@/l
 import { DETAIL_LAYER } from "./helpers";
 import type { MotionStore } from "@/lib/museum/motion";
 
+/** How far the camera walks on through the final archway while the visitor leaves for the studio (see `exit`). */
+const EXIT_DISTANCE = 14;
+
 /** Viewports narrower than this use the portrait framing of each waypoint. */
 const PORTRAIT_ASPECT = 0.85;
 const MAX_FOV = 68;
@@ -49,6 +52,8 @@ export function MuseumCamera({ store }: { store: MotionStore }) {
   useFrame(({ camera }) => {
     const perspective = camera instanceof PerspectiveCamera;
     rig.sample(store.values.time, camera.position, camera.quaternion, perspective ? lens : undefined);
+    // Leaving for the studio: from the end of the walk (facing the archway, down -z), walk on toward it.
+    if (store.values.exit > 0) camera.position.z -= EXIT_DISTANCE * store.values.exit;
     if (perspective) applyLens(camera, lens);
   });
 

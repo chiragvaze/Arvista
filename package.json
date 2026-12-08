@@ -8,8 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test src/lib/museum/deviceTier.test.mjs",
-    "artworks": "node scripts/optimize-artworks.mjs"
+    "test": "node --experimental-strip-types --test src/lib/museum/deviceTier.test.mjs src/lib/studio/pageCurl.test.mjs src/lib/studio/bookModel.test.mjs src/lib/studio/bookController.test.mjs src/lib/studio/sketchManifest.test.mjs",
+    "artworks": "node scripts/optimize-artworks.mjs",
+    "sketchbook-cover": "node scripts/prepare-sketchbook-cover.mjs"
   },
   "dependencies": {
     "@react-three/drei": "10.7.9",

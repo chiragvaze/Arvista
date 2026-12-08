@@ -8,6 +8,11 @@ export interface MuseumMotionValues {
   time: number;
   /** Door opening, 0 = closed, 1 = fully open. */
   doorOpen: number;
+  /**
+   * Walk through the final archway on the way to the studio, 0..1. Zero except while leaving for the studio,
+   * when a one-off tween (MuseumExperience) is its only writer.
+   */
+  exit: number;
 }
 
 export interface MotionStore {
@@ -19,7 +24,7 @@ export interface MotionStore {
 }
 
 export function createMotionStore(): MotionStore {
-  const values: MuseumMotionValues = { time: 0, doorOpen: 0 };
+  const values: MuseumMotionValues = { time: 0, doorOpen: 0, exit: 0 };
   const listeners = new Set<() => void>();
   return {
     values,
