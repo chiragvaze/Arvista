@@ -34,6 +34,9 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // The sketchbook's development test patterns are compiled in only for a local test build made with this set to
+  // "1" (see content/sketches.ts). Always defining it lets the bundler leave them out of every other build.
+  env: { NEXT_PUBLIC_SKETCHBOOK_TEST_PATTERNS: process.env.NEXT_PUBLIC_SKETCHBOOK_TEST_PATTERNS === "1" ? "1" : "0" },
   images: {
     // Only the display copies go through the image optimizer, never the original photographs.
     localPatterns: [{ pathname: "/artworks/display/**", search: "" }],

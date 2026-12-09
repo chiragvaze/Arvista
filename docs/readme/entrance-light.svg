@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" width="1000" height="440" role="img" aria-labelledby="t">
+  <title id="t">ARVISTA, The Art Gallery: an arched entrance whose walnut doors swing open onto warm light</title>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="90%" r="80%">
+      <stop offset="0" stop-color="#fff3d6"/>
+      <stop offset=".45" stop-color="#e2c07f"/>
+      <stop offset="1" stop-color="#6b4a26"/>
+    </radialGradient>
+    <linearGradient id="spill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9c98a" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#e9c98a" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ground" gradientUnits="userSpaceOnUse" x1="150" x2="850">
+      <stop offset="0" stop-color="#a88752" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#a88752" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#a88752" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="lamp">
+      <stop offset="0" stop-color="#f3d39a" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#f3d39a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wood" x1="0" x2="1">
+      <stop offset="0" stop-color="#3d2c22"/>
+      <stop offset="1" stop-color="#271b15"/>
+    </linearGradient>
+    <clipPath id="doorway"><path d="M412 380V200A88 88 0 0 1 588 200V380Z"/></clipPath>
+  </defs>
+  <style>
+    .door { transform-box: fill-box; animation: open 12s cubic-bezier(.65,0,.35,1) infinite }
+    .l { transform-origin: left center }
+    .r { transform-origin: right center }
+    @keyframes open { 0%,12% { transform: scaleX(1) } 30%,82% { transform: scaleX(.12) } 96%,100% { transform: scaleX(1) } }
+    .light { animation: light 12s cubic-bezier(.65,0,.35,1) infinite }
+    @keyframes light { 0%,12% { opacity: .12 } 30%,82% { opacity: 1 } 96%,100% { opacity: .12 } }
+    .rise { animation: rise 2.4s ease-out both }
+    .late { animation-delay: .8s }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px) } }
+    .lamp { animation: flicker 3.2s ease-in-out infinite alternate }
+    .lamp.b { animation-delay: -1.3s }
+    @keyframes flicker { 0% { opacity: .55 } 40% { opacity: .95 } 55% { opacity: .7 } 100% { opacity: 1 } }
+    .star { animation: twinkle 5s ease-in-out infinite alternate }
+    .star:nth-child(2n) { animation-delay: -2s }
+    .star:nth-child(3n) { animation-delay: -3.5s }
+    @keyframes twinkle { from { opacity: .1 } to { opacity: .7 } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
+  </style>
+
+  <rect class="bg" width="1000" height="440" rx="18" fill="#faf7f0"/>
+
+  <g class="stars" fill="#30231d">
+    <circle class="star" cx="120" cy="70" r="1"/><circle class="star" cx="205" cy="140" r=".8"/>
+    <circle class="star" cx="250" cy="48" r="1.2"/><circle class="star" cx="168" cy="230" r=".8"/>
+    <circle class="star" cx="300" cy="110" r=".9"/><circle class="star" cx="80" cy="170" r="1"/>
+    <circle class="star" cx="880" cy="64" r="1"/><circle class="star" cx="795" cy="150" r=".8"/>
+    <circle class="star" cx="742" cy="52" r="1.2"/><circle class="star" cx="835" cy="235" r=".8"/>
+    <circle class="star" cx="700" cy="112" r=".9"/><circle class="star" cx="925" cy="180" r="1"/>
+  </g>
+
+  <g class="rise" font-family="Georgia, 'Times New Roman', serif" text-anchor="middle">
+    <text x="508" y="58" font-size="34" letter-spacing="16" fill="#a88752">ARVISTA</text>
+  </g>
+
+  <!-- light behind the doors and on the floor -->
+  <path class="light" d="M412 380V200A88 88 0 0 1 588 200V380Z" fill="url(#glow)"/>
+  <path class="light" d="M412 380H588L720 440H280Z" fill="url(#spill)"/>
+
+  <g clip-path="url(#doorway)" stroke="#a88752" stroke-opacity=".45" fill="none">
+    <g class="door l">
+      <rect x="412" y="110" width="88" height="270" fill="url(#wood)" stroke="none"/>
+      <rect x="424" y="168" width="64" height="40" rx="2"/>
+      <rect x="424" y="218" width="64" height="72" rx="2"/>
+      <rect x="424" y="300" width="64" height="68" rx="2"/>
+      <circle cx="492" cy="296" r="2.5" fill="#a88752" stroke="none"/>
+    </g>
+    <g class="door r">
+      <rect x="500" y="110" width="88" height="270" fill="url(#wood)" stroke="none"/>
+      <rect x="512" y="168" width="64" height="40" rx="2"/>
+      <rect x="512" y="218" width="64" height="72" rx="2"/>
+      <rect x="512" y="300" width="64" height="68" rx="2"/>
+      <circle cx="508" cy="296" r="2.5" fill="#a88752" stroke="none"/>
+    </g>
+  </g>
+
+  <!-- stonework -->
+  <g class="stone" stroke="#a88752" fill="none">
+    <path d="M395 380V195A105 105 0 0 1 605 195V380" stroke-width="1.5"/>
+    <path d="M412 380V200A88 88 0 0 1 588 200V380" stroke-opacity=".6"/>
+    <path d="M489 84H511L507 109H493Z" class="bgfill" fill="#faf7f0"/>
+    <rect x="340" y="152" width="22" height="220"/><rect x="334" y="142" width="34" height="10"/><rect x="334" y="372" width="34" height="8"/>
+    <rect x="638" y="152" width="22" height="220"/><rect x="632" y="142" width="34" height="10"/><rect x="632" y="372" width="34" height="8"/>
+    <path d="M334 215H312M666 215H688"/>
+    <path d="M304 218h16l-2 22h-12Z M696 218h-16l2 22h12Z"/>
+    <line x1="150" y1="380" x2="850" y2="380" stroke="url(#ground)"/>
+    <path d="M380 388H620M365 396H635" stroke-opacity=".45"/>
+  </g>
+  <circle class="lamp" cx="312" cy="229" r="42" fill="url(#lamp)"/>
+  <circle class="lamp b" cx="688" cy="229" r="42" fill="url(#lamp)"/>
+
+  <g class="rise late" font-family="Georgia, 'Times New Roman', serif" text-anchor="middle">
+    <text class="sub" x="504" y="425" font-size="12" letter-spacing="7" fill="#30231d" fill-opacity=".7">THE ART GALLERY</text>
+  </g>
+</svg>

@@ -8,14 +8,15 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test src/lib/museum/deviceTier.test.mjs",
-    "artworks": "node scripts/optimize-artworks.mjs"
+    "test": "node --experimental-strip-types --test src/lib/museum/deviceTier.test.mjs src/lib/studio/pageCurl.test.mjs src/lib/studio/bookModel.test.mjs src/lib/studio/bookController.test.mjs src/lib/studio/sketchManifest.test.mjs",
+    "artworks": "node scripts/optimize-artworks.mjs",
+    "sketchbook-cover": "node scripts/prepare-sketchbook-cover.mjs"
   },
   "dependencies": {
     "@react-three/drei": "10.7.9",
     "@react-three/fiber": "9.8.2",
     "gsap": "3.15.0",
-    "next": "16.4.2",
+    "next": "16.5.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "three": "0.186.1"
@@ -26,7 +27,7 @@
     "@types/react-dom": "^19",
     "@types/three": "0.186.0",
     "eslint": "^9",
-    "eslint-config-next": "16.4.2",
+    "eslint-config-next": "16.5.1",
     "sharp": "0.35.5",
     "typescript": "^5"
   }

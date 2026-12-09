@@ -521,6 +521,26 @@
   color: var(--color-ivory);
 }
 
+/* ---------- Leaving for the studio ---------- */
+
+/* The screen fills with the studio's daylight (its loader's colour, see studio.module.css) as the camera walks on
+   through the final archway, so the gallery hands over to the studio without a cut. */
+.studioFade {
+  position: absolute;
+  inset: 0;
+  z-index: 11;
+  background: #e9e2d6;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.studioFade[data-active="true"] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 1s ease-in 0.2s;
+}
+
 /* ---------- Loading screen ---------- */
 
 .loader {
@@ -864,6 +884,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .studioFade[data-active="true"] {
+    transition: opacity 0.2s ease-in;
+  }
+
   .scrollCueDot,
   .loaderBar::after {
     animation: none;

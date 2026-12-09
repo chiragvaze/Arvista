@@ -1,3 +1,7 @@
 # The original photographs stay in the repository (npm run artworks reads them) but are not deployed: the site
 # only uses the display copies in public/artworks/display.
 /public/artworks/paintings
+# Likewise the original sketch scans (public/artworks/display/sketches holds their display copies).
+/public/artworks/sketches
+# The sketchbook's reference photographs and video: read only by npm run sketchbook-cover, never by the site.
+/reference
